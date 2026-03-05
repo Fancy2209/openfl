@@ -121,7 +121,7 @@ class DOMBitmap
 		if (bitmap.__cacheBitmap != null && !bitmap.__isCacheBitmapRender)
 		{
 			renderer.__renderDrawableClear(bitmap);
-			bitmap.__cacheBitmap.stage = bitmap.stage;
+			@:privateAccess bitmap.__cacheBitmap.__stage = bitmap.stage;
 
 			DOMBitmap.render(bitmap.__cacheBitmap, renderer);
 		}

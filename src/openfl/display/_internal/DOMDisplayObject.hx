@@ -49,7 +49,7 @@ class DOMDisplayObject
 		if (displayObject.__cacheBitmap != null && !displayObject.__isCacheBitmapRender)
 		{
 			renderer.__renderDrawableClear(displayObject);
-			displayObject.__cacheBitmap.stage = displayObject.stage;
+			@:privateAccess displayObject.__cacheBitmap.__stage = displayObject.stage;
 
 			DOMBitmap.render(displayObject.__cacheBitmap, renderer);
 		}

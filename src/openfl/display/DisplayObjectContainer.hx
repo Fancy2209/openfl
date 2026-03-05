@@ -75,7 +75,7 @@ class DisplayObjectContainer extends InteractiveObject
 		`addEventListener()` method to create interactive
 		functionality.
 	**/
-	public var mouseChildren:Bool;
+	public var mouseChildren(get, set):Bool;
 
 	/**
 		Returns the number of children of this object.
@@ -99,13 +99,20 @@ class DisplayObjectContainer extends InteractiveObject
 
 	// @:noCompletion @:dox(hide) public var textSnapshot (default, never):openfl.text.TextSnapshot;
 	@:noCompletion private var __removedChildren:Vector<DisplayObject>;
+	@:noCompletion private var __mouseChildren:Bool;
 	@:noCompletion private var __tabChildren:Bool;
 
 	#if openfljs
 	@:noCompletion private static function __init__()
 	{
-		untyped Object.defineProperty(DisplayObjectContainer.prototype, "numChildren", {
-			get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_numChildren (); }")
+		untyped Object.defineProperties(DisplayObjectContainer.prototype, {
+			"mouseChildren": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_mouseChildren (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_mouseChildren (v); }")
+			},
+			"numChildren": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_numChildren (); }")
+			}
 		});
 	}
 	#end
@@ -247,7 +254,7 @@ class DisplayObjectContainer extends InteractiveObject
 			}
 
 			__children.insert(index, child);
-			child.parent = this;
+			@:privateAccess child.__parent = this;
 
 			var addedToStage = (stage != null && child.stage == null);
 
@@ -483,7 +490,7 @@ class DisplayObjectContainer extends InteractiveObject
 				child.__setStageReference(null);
 			}
 
-			child.parent = null;
+			@:privateAccess child.__parent = null;
 			__children.remove(child);
 			__removedChildren.push(child);
 			child.__setTransformDirty();
@@ -998,6 +1005,16 @@ class DisplayObjectContainer extends InteractiveObject
 	}
 
 	// Get & Set Methods
+
+	@:noCompletion private function get_mouseChildren():Bool
+	{
+		return __mouseChildren;
+	}
+
+	@:noCompletion private function set_mouseChildren(value:Bool):Bool
+	{
+		return __mouseChildren = value;
+	}
 
 	@:noCompletion private function get_numChildren():Int
 	{

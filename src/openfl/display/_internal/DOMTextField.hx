@@ -415,7 +415,7 @@ class DOMTextField
 		if (textField.__cacheBitmap != null && !textField.__isCacheBitmapRender)
 		{
 			renderer.__renderDrawableClear(textField);
-			textField.__cacheBitmap.stage = textField.stage;
+			@:privateAccess textField.__cacheBitmap.__stage = textField.stage;
 
 			DOMBitmap.render(textField.__cacheBitmap, renderer);
 		}

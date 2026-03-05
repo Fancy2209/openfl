@@ -1,6 +1,7 @@
 package openfl.display;
 
 #if !flash
+import openfl.accessibility.AccessibilityImplementation;
 import openfl.errors.RangeError;
 import openfl.events.Event;
 import openfl.geom.Rectangle;
@@ -1052,7 +1053,8 @@ import openfl.geom.Rectangle;
 #end
 class InteractiveObject extends DisplayObject
 {
-	// @:noCompletion @:dox(hide) public var accessibilityImplementation:openfl.accessibility.AccessibilityImplementation;
+	public var accessibilityImplementation(get, set):AccessibilityImplementation;
+
 	// @:noCompletion @:dox(hide) public var contextMenu:openfl.ui.ContextMenu;
 
 	/**
@@ -1069,7 +1071,7 @@ class InteractiveObject extends DisplayObject
 		`addEventListener()` method to add an event listener for the
 		`doubleClick` event.
 	**/
-	public var doubleClickEnabled:Bool;
+	public var doubleClickEnabled(get, set):Bool;
 
 	/**
 		Specifies whether this object displays a focus rectangle. It can take
@@ -1078,7 +1080,7 @@ class InteractiveObject extends DisplayObject
 		rectangle appears. A value of `null` indicates that this object obeys
 		the `stageFocusRect` property of the Stage.
 	**/
-	public var focusRect:Null<Bool>;
+	public var focusRect(get, set):Null<Bool>;
 
 	/**
 		Specifies whether this object receives mouse, or other user input,
@@ -1096,7 +1098,7 @@ class InteractiveObject extends DisplayObject
 		`addEventListener()` method to create interactive
 		functionality.
 	**/
-	public var mouseEnabled:Bool;
+	public var mouseEnabled(get, set):Bool;
 
 	/**
 		Specifies whether a virtual keyboard (an on-screen, software keyboard)
@@ -1192,6 +1194,10 @@ class InteractiveObject extends DisplayObject
 	**/
 	public var tabIndex(get, set):Int;
 
+	@:noCompletion private var __accessibilityImplementation:AccessibilityImplementation;
+	@:noCompletion private var __doubleClickEnabled:Bool;
+	@:noCompletion private var __focusRect:Null<Bool>;
+	@:noCompletion private var __mouseEnabled:Bool;
 	@:noCompletion private var __tabEnabled:Null<Bool>;
 	@:noCompletion private var __tabIndex:Int;
 
@@ -1199,6 +1205,22 @@ class InteractiveObject extends DisplayObject
 	@:noCompletion private static function __init__()
 	{
 		untyped Object.defineProperties(InteractiveObject.prototype, {
+			"accessibilityImplementation": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_accessibilityImplementation (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_accessibilityImplementation (v); }")
+			},
+			"doubleClickEnabled": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_doubleClickEnabled (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_doubleClickEnabled (v); }")
+			},
+			"focusRect": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_focusRect (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_focusRect (v); }")
+			},
+			"mouseEnabled": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_mouseEnabled (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_mouseEnabled (v); }")
+			},
 			"tabEnabled": {
 				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_tabEnabled (); }"),
 				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_tabEnabled (v); }")
@@ -1293,6 +1315,36 @@ class InteractiveObject extends DisplayObject
 	}
 
 	// Get & Set Methods
+	@:noCompletion private function get_accessibilityImplementation():AccessibilityImplementation
+	{
+		return __accessibilityImplementation;
+	}
+
+	@:noCompletion private function set_accessibilityImplementation(value:AccessibilityImplementation):AccessibilityImplementation
+	{
+		if (__accessibilityImplementation != value)
+		{
+			__accessibilityImplementation = value;
+		}
+
+		return __accessibilityImplementation;
+	}
+
+	@:noCompletion private function get_doubleClickEnabled():Bool
+	{
+		return __doubleClickEnabled == true ? true : false;
+	}
+
+	@:noCompletion private function set_doubleClickEnabled(value:Null<Bool>):Null<Bool>
+	{
+		if (__doubleClickEnabled != value)
+		{
+			__doubleClickEnabled = value;
+		}
+
+		return __doubleClickEnabled;
+	}
+
 	@:noCompletion private function get_tabEnabled():Bool
 	{
 		return __tabEnabled == true ? true : false;
@@ -1327,6 +1379,36 @@ class InteractiveObject extends DisplayObject
 		}
 
 		return __tabIndex;
+	}
+
+	@:noCompletion private function get_focusRect():Null<Bool>
+	{
+		return __focusRect;
+	}
+
+	@:noCompletion private function set_focusRect(value:Null<Bool>):Null<Bool>
+	{
+		if (__focusRect != value)
+		{
+			__focusRect = value;
+		}
+
+		return __focusRect;
+	}
+
+	@:noCompletion private function get_mouseEnabled():Bool
+	{
+		return __mouseEnabled == true ? true : false;
+	}
+
+	@:noCompletion private function set_mouseEnabled(value:Null<Bool>):Null<Bool>
+	{
+		if (__mouseEnabled != value)
+		{
+			__mouseEnabled = value;
+		}
+
+		return __mouseEnabled;
 	}
 }
 #else

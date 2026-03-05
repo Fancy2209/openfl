@@ -1118,7 +1118,7 @@ class Stage extends DisplayObjectContainer #if lime implements IModule #end
 			stage3Ds.push(new Stage3D(this));
 		}
 
-		this.stage = this;
+		@:privateAccess this.__stage = this;
 
 		align = StageAlign.TOP_LEFT;
 		allowsFullScreen = true;
@@ -3275,7 +3275,7 @@ class Stage extends DisplayObjectContainer #if lime implements IModule #end
 				dropTarget = __mouseOverTarget;
 			}
 
-			__dragObject.dropTarget = dropTarget;
+			@:privateAccess __dragObject.__dropTarget = dropTarget;
 		}
 
 		Point.__pool.release(targetPoint);

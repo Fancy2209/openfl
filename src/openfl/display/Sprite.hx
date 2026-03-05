@@ -1,6 +1,7 @@
 package openfl.display;
 
 #if !flash
+import openfl.media.SoundTransform;
 import openfl.geom.Point;
 import openfl.geom.Rectangle;
 import openfl.ui.MouseCursor;
@@ -78,7 +79,7 @@ class Sprite extends DisplayObjectContainer
 		Specifies the display object over which the sprite is being dragged,
 		or on which the sprite was dropped.
 	**/
-	public var dropTarget(default, null):DisplayObject;
+	public var dropTarget(get, never):DisplayObject;
 
 	/**
 		Specifies the Graphics object that belongs to this sprite where vector
@@ -101,16 +102,14 @@ class Sprite extends DisplayObjectContainer
 		not work because the sprite designated as the hit area receives the
 		user input events instead of your sprite button.
 	**/
-	public var hitArea:Sprite;
+	public var hitArea(get, set):Sprite;
 
-	#if false
 	/**
 		Controls sound within this sprite.
 		**Note:** This property does not affect HTML content in an HTMLControl
 		object (in Adobe AIR).
 	**/
-	// @:noCompletion @:dox(hide) public var soundTransform:SoundTransform;
-	#end
+	@:dox(hide) public var soundTransform(get, set):SoundTransform;
 
 	/**
 		A Boolean value that indicates whether the pointing hand (hand cursor)
@@ -132,9 +131,13 @@ class Sprite extends DisplayObjectContainer
 		`buttonMode` properties to `true`, and the
 		`mouseChildren` property to `false`.
 	**/
-	public var useHandCursor:Bool;
+	public var useHandCursor(get, set):Bool;
 
 	@:noCompletion private var __buttonMode:Bool;
+	@:noCompletion private var __dropTarget:DisplayObject;
+	@:noCompletion private var __hitArea:Sprite;
+	@:noCompletion private var __soundTransform:SoundTransform;
+	@:noCompletion private var __useHandCursor:Bool;
 	@:noCompletion private var __pendingBindClassName:String;
 	@:noCompletion private var __pendingBindLibrary:AssetLibrary;
 
@@ -142,11 +145,26 @@ class Sprite extends DisplayObjectContainer
 	@:noCompletion private static function __init__()
 	{
 		untyped Object.defineProperties(Sprite.prototype, {
+			"dropTarget": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_dropTarget (); }")
+			},
 			"buttonMode": {
 				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_buttonMode (); }"),
 				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_buttonMode (v); }")
 			},
 			"graphics": {get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_graphics (); }")},
+			"hitArea": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_hitArea (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_hitArea (v); }")
+			},
+			"soundTransform": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_soundTransform (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_soundTransform (v); }")
+			},
+			"useHandCursor": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_useHandCursor (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_useHandCursor (v); }")
+			},
 		});
 	}
 	#end
@@ -393,6 +411,46 @@ class Sprite extends DisplayObjectContainer
 	@:noCompletion private override function get_tabEnabled():Bool
 	{
 		return (__tabEnabled == null ? __buttonMode : __tabEnabled);
+	}
+
+	@:noCompletion private function get_dropTarget():DisplayObject
+	{
+		return __dropTarget;
+	}
+
+	@:noCompletion private function set_dropTarget(value:DisplayObject):DisplayObject
+	{
+		return __dropTarget = value;
+	}
+
+	@:noCompletion private function get_hitArea():Sprite
+	{
+		return __hitArea;
+	}
+
+	@:noCompletion private function set_hitArea(value:Sprite):Sprite
+	{
+		return __hitArea = value;
+	}
+
+	@:noCompletion private function set_soundTransform(value:SoundTransform):SoundTransform
+	{
+		return __soundTransform = value;
+	}
+
+	@:noCompletion private function get_soundTransform():SoundTransform
+	{
+		return __soundTransform;
+	}
+
+	@:noCompletion private function get_useHandCursor():Bool
+	{
+		return __useHandCursor;
+	}
+
+	@:noCompletion private function set_useHandCursor(value:Bool):Bool
+	{
+		return __useHandCursor = value;
 	}
 
 	@:noCompletion private function get_buttonMode():Bool

@@ -1,6 +1,7 @@
 package openfl.display;
 
 #if !flash
+import openfl.accessibility.AccessibilityProperties;
 import openfl.display._internal.IBitmapDrawableType;
 import openfl.utils.ObjectPool;
 import openfl.utils._internal.Lib;
@@ -212,7 +213,6 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 	@:noCompletion private static var __tempStack:ObjectPool<Vector<DisplayObject>> = new ObjectPool<Vector<DisplayObject>>(function() return
 		new Vector<DisplayObject>(), function(stack) stack.length = 0);
 
-	#if false
 	/**
 		The current accessibility options for this display object. If you modify the `accessibilityProperties`
 		property or any of the fields within `accessibilityProperties`, you must call the
@@ -221,8 +221,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 		**Note:** For an object created in the Flash authoring environment, the value of `accessibilityProperties`
 		is prepopulated with any information you entered in the Accessibility panel for that object.
 	**/
-	// @:noCompletion @:dox(hide) public var accessibilityProperties:openfl.accessibility.AccessibilityProperties;
-	#end
+	@:dox(hide) public var accessibilityProperties(get, set):AccessibilityProperties;
 
 	/**
 		Indicates the alpha transparency value of the object specified. Valid
@@ -628,7 +627,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 		@see [Setting an opaque background](https://books.openfl.org/openfl-developers-guide/display-programming/manipulating-display-objects/setting-an-opaque-background.html)
 	**/
-	public var opaqueBackground:Null<Int>;
+	public var opaqueBackground(get, set):Null<Int>;
 
 	/**
 		Indicates the DisplayObjectContainer object that contains this display
@@ -650,7 +649,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 		@see [Traversing the display list](https://books.openfl.org/openfl-developers-guide/display-programming/working-with-display-objects/traversing-the-display-list.html)
 	**/
-	public var parent(default, null):DisplayObjectContainer;
+	public var parent(get, never):DisplayObjectContainer;
 
 	/**
 		For a display object in a loaded SWF file, the `root` property
@@ -870,7 +869,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 		@see [Traversing the display list](https://books.openfl.org/openfl-developers-guide/display-programming/working-with-display-objects/traversing-the-display-list.html)
 	**/
-	public var stage(default, null):Stage;
+	public var stage(get, never):Stage;
 
 	/**
 		An object with properties pertaining to a display object's matrix, color
@@ -962,6 +961,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 	@:keep public var y(get, set):Float;
 
 	// @:noCompletion @:dox(hide) @:require(flash10) var z:Float;
+	@:noCompletion private var __accessibilityProperties:AccessibilityProperties;
 	@:noCompletion private var __alpha:Float;
 	@:noCompletion private var __blendMode:BlendMode;
 	@:noCompletion private var __cacheAsBitmap:Bool;
@@ -989,6 +989,8 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 	@:noCompletion private var __maskTarget:DisplayObject;
 	@:noCompletion private var __metaData:Dynamic;
 	@:noCompletion private var __name:String;
+	@:noCompletion private var __opaqueBackground:Null<Int>;
+	@:noCompletion private var __parent:DisplayObjectContainer;
 	@:noCompletion private var __objectTransform:Transform;
 	@:noCompletion private var __renderable:Bool;
 	@:noCompletion private var __renderDirty:Bool;
@@ -1004,6 +1006,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 	@:noCompletion private var __scaleY:Float;
 	@:noCompletion private var __scrollRect:Rectangle;
 	@:noCompletion private var __shader:Shader;
+	@:noCompletion private var __stage:Stage;
 	@:noCompletion private var __tempPoint:Point;
 	@:noCompletion private var __transform:Matrix;
 	@:noCompletion private var __transformDirty:Bool;
@@ -1076,6 +1079,13 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_name (); }"),
 				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_name (v); }")
 			},
+			"opaqueBackgrond": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_opaqueBackgrond (); }"),
+				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_opaqueBackgrond (v); }")
+			},
+			"parent": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_parent (); }")
+			},
 			"root": {
 				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_root (); }")
 			},
@@ -1098,6 +1108,9 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 			"shader": {
 				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_shader (); }"),
 				set: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function (v) { return this.set_shader (v); }")
+			},
+			"stage": {
+				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_stage (); }")
 			},
 			"transform": {
 				get: untyped #if haxe4 js.Syntax.code #else __js__ #end ("function () { return this.get_transform (); }"),
@@ -1152,7 +1165,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 		if (__initStage != null)
 		{
-			this.stage = __initStage;
+			this.__stage = __initStage;
 			__initStage = null;
 			this.stage.addChild(this);
 		}
@@ -1801,7 +1814,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 	@:noCompletion private function __setStageReference(stage:Stage):Void
 	{
-		this.stage = stage;
+		this.__stage = stage;
 	}
 
 	@:noCompletion private function __setTransformDirty():Void
@@ -2023,6 +2036,16 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 	}
 
 	// Get & Set Methods
+	@:noCompletion private function get_accessibilityProperties():AccessibilityProperties
+	{
+		return __accessibilityProperties;
+	}
+
+	@:noCompletion private function set_accessibilityProperties(value:AccessibilityProperties):AccessibilityProperties
+	{
+		return __accessibilityProperties = value;
+	}
+
 	@:keep @:noCompletion private function get_alpha():Float
 	{
 		return __alpha;
@@ -2235,6 +2258,26 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 		return __name = value;
 	}
 
+	@:noCompletion private function get_opaqueBackground():Null<Int>
+	{
+		return __opaqueBackground;
+	}
+
+	@:noCompletion private function set_opaqueBackground(value:Null<Int>):Null<Int>
+	{
+		return __opaqueBackground = value;
+	}
+
+	@:noCompletion private function get_parent():DisplayObjectContainer
+	{
+		return __parent;
+	}
+
+	@:noCompletion private function set_parent(value:DisplayObjectContainer):DisplayObjectContainer
+	{
+		return __parent = value;
+	}
+
 	@:noCompletion private function get_root():DisplayObject
 	{
 		if (stage != null)
@@ -2431,6 +2474,11 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 		__shader = value;
 		__setRenderDirty();
 		return value;
+	}
+
+	@:noCompletion private function get_stage():Stage
+	{
+		return __stage;
 	}
 
 	@:keep @:noCompletion private function get_transform():Transform

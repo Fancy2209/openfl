@@ -27,7 +27,7 @@ class DOMDisplayObjectContainer
 			}
 
 			DOMShape.clear(displayObjectContainer, renderer);
-			displayObjectContainer.__cacheBitmap.stage = displayObjectContainer.stage;
+			@:privateAccess displayObjectContainer.__cacheBitmap.__stage = displayObjectContainer.stage;
 			return;
 		}
 

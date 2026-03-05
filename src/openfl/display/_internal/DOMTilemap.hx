@@ -75,7 +75,7 @@ class DOMTilemap
 		if (tilemap.__cacheBitmap != null && !tilemap.__isCacheBitmapRender)
 		{
 			renderer.__renderDrawableClear(tilemap);
-			tilemap.__cacheBitmap.stage = tilemap.stage;
+			@:privateAccess tilemap.__cacheBitmap.__stage = tilemap.stage;
 
 			DOMBitmap.render(tilemap.__cacheBitmap, renderer);
 		}
