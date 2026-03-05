@@ -1167,7 +1167,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 		{
 			this.__stage = __initStage;
 			__initStage = null;
-			this.stage.addChild(this);
+			this.__stage.addChild(this);
 		}
 	}
 
@@ -2478,7 +2478,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 	@:noCompletion private function get_stage():Stage
 	{
-		return __stage;
+		return this.__stage;
 	}
 
 	@:keep @:noCompletion private function get_transform():Transform
